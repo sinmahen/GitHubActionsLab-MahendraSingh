@@ -1,0 +1,49 @@
+name: Multi-Platform Testing
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ubuntu-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Display OS info
+        run: uname -a
+
+      - name: Create and read file
+        run: |
+          echo "This is Ubuntu" > os-info.txt
+          cat os-info.txt
+
+  windows-job:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Display OS info
+        run: systeminfo
+
+      - name: Create and read file
+        run: |
+          echo This is Windows > os-info.txt
+          type os-info.txt
+
+  macos-job:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Display OS info
+        run: uname -a
+
+      - name: Create and read file
+        run: |
+          echo "This is macOS" > os-info.txt
+          cat os-info.txt

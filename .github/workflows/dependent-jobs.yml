@@ -1,0 +1,54 @@
+name: Dependent Jobs Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build step 1 - Start build
+        run: echo "Building application..."
+
+      - name: Build step 2 - Simulate build
+        run: |
+          echo "Compiling code..."
+          sleep 5
+          echo "Build completed successfully."
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test step 1 - Start testing
+        run: echo "Running tests..."
+
+      - name: Test step 2 - Simulate test
+        run: |
+          echo "Executing test suite..."
+          sleep 3
+          echo "All tests passed."
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy step 1 - Start deployment
+        run: echo "Deploying application..."
+
+      - name: Deploy step 2 - Simulate deployment
+        run: |
+          echo "Deploying to production environment..."
+          sleep 3
+          echo "Deployment complete!"
